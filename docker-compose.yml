@@ -1,0 +1,33 @@
+services:
+  api:
+    build: ./services/api
+    container_name: genai-api
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/data
+    depends_on:
+      - redis
+
+  worker:
+    build: ./services/worker
+    container_name: genai-worker
+    env_file:
+      - .env
+    volumes:
+      - ./data:/data
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:7
+    container_name: genai-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+volumes:
+  redis_data:
